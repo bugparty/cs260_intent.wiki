@@ -49,3 +49,72 @@ To confirm the branch or check the manifest, you can run:
 grep -r "platform/build" .repo/manifests/
 ```
 
+Great! If you're interested in generating an **Android Emulator (Simulator) image** from AOSP (e.g. Android 13.0.0_r35), you’re essentially building a **generic x86 (or x86_64) image** that can be run inside the Android Emulator. Here's how you can do it:
+
+---
+
+### 🧰 Prerequisites (Make sure you’ve synced AOSP first)
+
+Assuming you’ve already followed the steps to sync AOSP `android-13.0.0_r35`.
+
+Also install the following extra dependencies (if you haven't):
+```bash
+sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils
+```
+
+---
+
+### 🛠️ Step-by-Step: Build Emulator Image
+
+#### 1. **Set environment variables**
+```bash
+source build/envsetup.sh
+```
+
+#### 2. **Choose the emulator target**
+Use `lunch` to choose the right target:
+```bash
+lunch aosp_x86_64-eng
+```
+Alternatively, if you want 32-bit (not common these days):
+```bash
+lunch aosp_x86-eng
+```
+
+#### 3. **Start the build**
+```bash
+make -j$(nproc) emulator
+make -j$(nproc)
+```
+This will build everything, including the system image for the emulator.
+
+---
+
+### 🚀 Running the Emulator
+
+Once built, you can run it like this:
+```bash
+emulator
+```
+Or more explicitly:
+```bash
+emulator -avd <your_avd_name> -writable-system
+```
+
+If you didn’t create a named AVD, just run:
+```bash
+emulator -no-window -show-kernel -verbose
+```
+
+> **Tip**: You can also find the `system.img`, `userdata.img`, and `ramdisk.img` in `out/target/product/generic_x86_64/`.
+
+---
+
+### 🧪 Optional: Create your own AVD config
+
+To create a custom emulator instance:
+```bash
+avdmanager create avd -n my_android13 -k "system-images;android-33;google_apis;x86_64"
+```
+…but for AOSP builds, it’s usually better to run `emulator` directly on the built image.
+
