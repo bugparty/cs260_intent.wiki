@@ -1,5 +1,8 @@
 Welcome to the cs260_intent wiki!
 
+# how to compile android aosp image for simulator 
+
+[build aosp](https://github.com/bugparty/cs260_intent/wiki/how-to-build-aosp-13-source-code-(the-latest-before-March-2023))
 
 # CVE-2023-20963
 
